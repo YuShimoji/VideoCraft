@@ -147,6 +147,18 @@ class AutoVideoCraftCLI:
             help='Text color (name or hex code)',
             default='#ffffff'
         )
+        video_group.add_argument(
+            '--fade-in',
+            type=float,
+            help='Fade-in duration in seconds for each section',
+            default=0.5
+        )
+        video_group.add_argument(
+            '--fade-out',
+            type=float,
+            help='Fade-out duration in seconds for each section',
+            default=0.5
+        )
         
         # Output options
         output_group = parser.add_argument_group('Output Options')
@@ -172,6 +184,12 @@ class AutoVideoCraftCLI:
             '--keep-temp',
             action='store_true',
             help='Keep temporary files after processing'
+        )
+        output_group.add_argument(
+            '--crossfade',
+            type=float,
+            default=0.0,
+            help='Crossfade duration in seconds when concatenating sections (0 to disable)'
         )
         
         # Logging options
@@ -280,6 +298,8 @@ class AutoVideoCraftCLI:
                 font=args.font,
                 font_size=args.font_size,
                 font_color=args.font_color,
+                fade_in=args.fade_in,
+                fade_out=args.fade_out,
                 output_dir=os.path.dirname(args.output) if args.output else 'output',
                 format=args.format,
                 temp_dir=args.temp_dir,
@@ -457,10 +477,30 @@ class AutoVideoCraftCLI:
         if len(output_files) > 1 and args.output:
             self.logger.info(f"Combining {len(output_files)} sections into final video...")
             try:
-                from moviepy.editor import concatenate_videoclips, VideoFileClip
-                
+                from moviepy.editor import concatenate_videoclips, CompositeVideoClip, VideoFileClip
+
                 clips = [VideoFileClip(f) for f in output_files]
-                final_clip = concatenate_videoclips(clips)
+
+                # Apply crossfade by building a composite timeline if specified
+                if args.crossfade and args.crossfade > 0:
+                    d = float(args.crossfade)
+                    timeline = []
+                    current_t = 0.0
+                    if clips:
+                        clips[0] = clips[0].set_start(0)
+                        timeline.append(clips[0])
+                        current_t = clips[0].duration
+                    for i in range(1, len(clips)):
+                        # Start this clip d seconds before the previous clip ends
+                        start_t = max(0.0, current_t - d)
+                        clip_i = clips[i].set_start(start_t).crossfadein(d)
+                        timeline.append(clip_i)
+                        # Overlap reduces total timeline by d
+                        current_t = start_t + clips[i].duration
+                    final_clip = CompositeVideoClip(timeline)
+                    final_clip = final_clip.set_duration(current_t)
+                else:
+                    final_clip = concatenate_videoclips(clips)
                 final_clip.write_videofile(
                     args.output,
                     codec='libx264',

@@ -111,6 +111,14 @@ AIボイスを導入し、より表現力のある動画を目指します。
   - `src/modules/audio/gtts.py` に `generate(text, output_path) -> (bool, duration)` を実装。
   - `ffprobe` による `_probe_duration()` を追加し、CLI 側の所要時間ログに対応。
 
+- __トランジション強化（新オプション追加）__
+  - CLI に以下を追加：
+    - `--fade-in`: 各セクションのフェードイン秒数（デフォルト 0.5s）
+    - `--fade-out`: 各セクションのフェードアウト秒数（デフォルト 0.5s）
+    - `--crossfade`: セクション連結時のクロスフェード秒数（デフォルト 0.0 = 無効）
+  - 実装箇所：`src/interfaces/cli.py`（引数追加および連結処理）、`src/modules/video/composer.py`（フェード適用は既存設定を使用）
+  - 複数セクション連結時に `--crossfade` を指定すると、自然なシーン切替を実現。
+
 ---
 
 ## 実行・テスト手順（CLI/E2E）
@@ -131,6 +139,8 @@ AIボイスを導入し、より表現力のある動画を目指します。
    - 入力: `scripts/sample_script.txt`
    - 実行例:
      - `python src/main.py scripts/sample_script.txt --config config.example.json -v`
+     - （トランジション強化の例）
+       - `python src/main.py scripts/sample_script.txt --config config.example.json --fade-in 0.3 --fade-out 0.3 --crossfade 0.5 --output output/final_video.mp4 -v`
    - 期待:
      - 音声が `output/audio/`（または CLI 指定の出力パス）に生成。
      - セクションごとの動画パートが生成され、最終的に `output/final_video.mp4` が作成。
@@ -191,3 +201,18 @@ AIボイスを導入し、より表現力のある動画を目指します。
     * ポイント2
     > 引用ぽい行
     ```
+
+---
+
+## リポジトリ情報
+
+- __URL__: https://github.com/YuShimoji/VideoCraft.git
+- __既定ブランチ__: `main`
+- __トラッキング__: `origin/main`（プッシュ済み）
+
+### クローン手順
+
+```bash
+git clone https://github.com/YuShimoji/VideoCraft.git
+cd VideoCraft
+python -m pip install -r requirements.txt

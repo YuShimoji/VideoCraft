@@ -32,3 +32,13 @@ VideoCraftプロジェクトの第一歩！...
 2025-08-16 21:45:24,536 - core.logger - ERROR - Failed to generate output audio: [WinError 2] 指定されたファイルが見つかりません。
 2025-08-16 21:45:24,574 - core.logger - ERROR - Failed to generate audio for section
 2025-08-16 21:45:24,603 - core.logger - WARNING - Skipping section 1 due to audio generation failure
+2025-08-16 23:14:34,686 - core.logger - INFO - Loaded configuration from config.example.json
+2025-08-16 23:14:34,693 - core.logger - INFO - Initialized gTTS audio generator (language: ja)
+2025-08-16 23:14:34,698 - core.logger - INFO - Initialized video composer (1280x720 @ 24fps)
+2025-08-16 23:14:34,699 - core.logger - INFO - Parsed 1 sections from scripts/sample_script.txt
+2025-08-16 23:14:34,701 - core.logger - INFO - Generating audio for section: これは台本ファイルから読み込んだテキストです。
+VideoCraftプロジェクトの第一歩！...
+2025-08-16 23:14:35,448 - core.logger - INFO - Generated audio: C:\Users\thank\Storage\Media Contents Projects\VideoCraft\output\audio\tmpd_vabdsf.mp3
+2025-08-16 23:14:35,498 - core.logger - ERROR - Failed to generate output audio: [WinError 2] 指定されたファイルが見つかりません。
+2025-08-16 23:14:35,519 - core.logger - ERROR - Failed to generate audio for section
+2025-08-16 23:14:35,521 - core.logger - WARNING - Skipping section 1 due to audio generation failure
