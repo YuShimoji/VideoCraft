@@ -1,0 +1,34 @@
+2025-08-16 21:42:33,511 - core.logger - INFO - Loaded configuration from config.example.json
+2025-08-16 21:42:33,512 - core.logger - INFO - Initialized gTTS audio generator (language: ja)
+2025-08-16 21:42:33,513 - core.logger - INFO - Initialized video composer (1280x720 @ 24fps)
+2025-08-16 21:42:33,514 - core.logger - ERROR - Error parsing script file scripts\sample_script.txt: 'ScriptParser' object has no attribute '_clean_line'
+Traceback (most recent call last):
+  File "C:\Users\thank\Storage\Media Contents Projects\VideoCraft\src\modules\text\parser.py", line 149, in parse_file
+    return self.parse(content)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\thank\Storage\Media Contents Projects\VideoCraft\src\modules\text\parser.py", line 211, in parse
+    clean_line = self._clean_line(line)
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'ScriptParser' object has no attribute '_clean_line'
+2025-08-16 21:42:33,518 - core.logger - INFO - Parsed 0 sections from scripts/sample_script.txt
+2025-08-16 21:42:33,518 - core.logger - ERROR - No valid sections found in the script
+2025-08-16 21:44:22,690 - core.logger - INFO - Loaded configuration from config.example.json
+2025-08-16 21:44:22,691 - core.logger - INFO - Initialized gTTS audio generator (language: ja)
+2025-08-16 21:44:22,693 - core.logger - INFO - Initialized video composer (1280x720 @ 24fps)
+2025-08-16 21:44:22,697 - core.logger - INFO - Parsed 1 sections from scripts\sample_script.txt
+2025-08-16 21:44:22,698 - core.logger - INFO - Generating audio for section: これは台本ファイルから読み込んだテキストです。
+VideoCraftプロジェクトの第一歩！...
+2025-08-16 21:44:23,350 - core.logger - INFO - Generated audio: C:\Users\thank\Storage\Media Contents Projects\VideoCraft\output\audio\tmp0_oux4wz.mp3
+2025-08-16 21:44:23,361 - core.logger - ERROR - Failed to generate output audio: [WinError 2] 指定されたファイルが見つかりません。
+2025-08-16 21:44:23,361 - core.logger - ERROR - Failed to generate audio for section
+2025-08-16 21:44:23,362 - core.logger - WARNING - Skipping section 1 due to audio generation failure
+2025-08-16 21:45:23,672 - core.logger - INFO - Loaded configuration from config.example.json
+2025-08-16 21:45:23,672 - core.logger - INFO - Initialized gTTS audio generator (language: ja)
+2025-08-16 21:45:23,673 - core.logger - INFO - Initialized video composer (1280x720 @ 24fps)
+2025-08-16 21:45:23,674 - core.logger - INFO - Parsed 1 sections from scripts\sample_script.txt
+2025-08-16 21:45:23,674 - core.logger - INFO - Generating audio for section: これは台本ファイルから読み込んだテキストです。
+VideoCraftプロジェクトの第一歩！...
+2025-08-16 21:45:24,465 - core.logger - INFO - Generated audio: C:\Users\thank\Storage\Media Contents Projects\VideoCraft\output\audio\tmprsy_65aj.mp3
+2025-08-16 21:45:24,536 - core.logger - ERROR - Failed to generate output audio: [WinError 2] 指定されたファイルが見つかりません。
+2025-08-16 21:45:24,574 - core.logger - ERROR - Failed to generate audio for section
+2025-08-16 21:45:24,603 - core.logger - WARNING - Skipping section 1 due to audio generation failure

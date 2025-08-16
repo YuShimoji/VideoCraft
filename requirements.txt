@@ -1,0 +1,14 @@
+# コアライブラリ
+moviepy==1.0.3
+Pillow>=9.0.0
+numpy>=1.21.0
+
+# 音声処理
+gTTS>=2.3.2
+
+# 動画処理
+opencv-python>=4.5.5.64
+
+# その他
+python-dotenv>=0.19.0
+tqdm>=4.62.3

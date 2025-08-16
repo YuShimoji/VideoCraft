@@ -1,0 +1,16 @@
+{
+    "audio": {
+        "lang": "ja",
+        "slow": false,
+        "output_dir": "output/audio"
+    },
+    "video": {
+        "width": 1280,
+        "height": 720,
+        "bg_color": "#1a1a2e",
+        "font": "Meiryo",
+        "font_size": 48,
+        "font_color": "#ffffff",
+        "output_dir": "output/videos"
+    }
+}
